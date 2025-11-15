@@ -1,0 +1,137 @@
+/* Pro Dashboard — Combined improvements
+   Graphite base + subtle teal accents, Inter font, responsive
+*/
+
+:root{
+  --bg-1: #071022;
+  --card: rgba(255,255,255,0.02);
+  --muted: #9aa5b1;
+  --text: #e7f0f6;
+  --glass: rgba(255,255,255,0.02);
+  --accent: #06b6d4;
+  --accent-2: #10b981;
+  --shadow: rgba(2,6,23,0.7);
+  --radius: 12px;
+  --badge-food: #10b981;
+  --badge-transport: #06b6d4;
+  --badge-shopping: #7c3aed;
+  --badge-bills: #f59e0b;
+  --badge-entertainment: #ef4444;
+  --badge-other: #64748b;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg, var(--bg-1) 0%, #081426 100%);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  padding:18px;
+}
+
+.app{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-radius:14px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  box-shadow: 0 8px 24px var(--shadow);backdrop-filter: blur(6px);
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{border-radius:6px;box-shadow:0 4px 14px rgba(6,182,212,0.06)}
+.brand-text .title{font-weight:600;font-size:16px}
+.brand-text .subtitle{font-size:12px;color:var(--muted)}
+
+.nav-actions{display:flex;align-items:center;gap:12px}
+.search-wrap input{
+  width:320px;padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);
+  background:transparent;color:var(--text);outline:none;font-size:14px;
+}
+@media (max-width:980px){.search-wrap input{width:180px}}
+.nav-buttons{display:flex;gap:8px;align-items:center}
+.btn-ghost{padding:8px 10px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted);cursor:pointer;font-weight:600}
+.btn-ghost:hover{border-color:rgba(255,255,255,0.06);color:var(--text)}
+
+.main-grid{display:grid;grid-template-columns: 1fr 380px;gap:18px;align-items:start}
+@media (max-width:1100px){.main-grid{grid-template-columns: 1fr 340px}}
+@media (max-width:980px){.main-grid{grid-template-columns: 1fr}}
+.col{display:flex;flex-direction:column;gap:12px}
+
+.card{
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:var(--radius);padding:14px;box-shadow:0 8px 28px rgba(2,6,23,0.6);
+  border: 1px solid rgba(255,255,255,0.02);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.card:hover{transform: translateY(-4px);box-shadow:0 12px 40px rgba(2,6,23,0.7)}
+.card-title{margin:0;font-size:15px;font-weight:700}
+.card-row{display:flex;justify-content:space-between;align-items:center}
+
+.form-card .tx-form .row{display:flex;flex-direction:column;margin-top:12px}
+.form-card label{font-size:13px;color:var(--muted);margin-bottom:6px}
+.form-card input[type="text"], .form-card input[type="number"], .form-card select, .form-card input[type="date"]{
+  padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:var(--glass);color:var(--text);outline:none;
+  transition: box-shadow .12s ease, transform .08s ease;
+}
+.form-card input:focus, .form-card select:focus{box-shadow:0 6px 18px rgba(6,182,212,0.06);transform:translateY(-1px)}
+.form-card input::placeholder{color:rgba(255,255,255,0.2)}
+.row.two{display:flex;gap:12px}
+.row.two > div{flex:1}
+
+.actions{display:flex;gap:12px;margin-top:12px}
+.btn-primary{
+  background: linear-gradient(90deg,var(--accent),var(--accent-2));
+  color:#052024;padding:10px 14px;border-radius:10px;border:none;font-weight:700;cursor:pointer;
+  box-shadow: 0 8px 20px rgba(6,182,212,0.08);
+}
+.btn-primary:hover{transform:translateY(-1px)}
+.btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:10px 12px;border-radius:10px;color:var(--muted);cursor:pointer}
+
+.filter-card .filter-row{display:grid;grid-template-columns:1fr 140px 140px 120px;gap:12px;align-items:end}
+.filter-card label{font-size:13px;color:var(--muted);margin-bottom:6px}
+@media (max-width:700px){.filter-card .filter-row{grid-template-columns:1fr 1fr;gap:8px}}
+
+.table-wrap{overflow:auto;max-height:420px;padding-top:8px}
+.tx-table{width:100%;border-collapse:collapse;font-size:13px}
+.tx-table thead th{position:sticky;top:0;background:transparent;color:var(--muted);text-align:left;padding:10px;border-bottom:1px solid rgba(255,255,255,0.03)}
+.tx-table tbody td{padding:10px;border-bottom:1px dashed rgba(255,255,255,0.02);vertical-align:middle}
+.col-amount{text-align:right}
+.tx-table tbody tr{transition: background .12s ease}
+.tx-table tbody tr.fade-in{animation: fadeIn .18s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+.badge{
+  display:inline-block;padding:6px 8px;border-radius:999px;font-weight:700;font-size:12px;color:#052024;
+}
+.badge.Food{background:var(--badge-food)}
+.badge.Transport{background:var(--badge-transport)}
+.badge.Shopping{background:var(--badge-shopping)}
+.badge.Bills{background:var(--badge-bills)}
+.badge.Entertainment{background:var(--badge-entertainment)}
+.badge.Other{background:var(--badge-other)}
+
+.small-btn{padding:6px 8px;border-radius:8px;font-size:13px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted);cursor:pointer}
+.small-btn:hover{color:var(--text);border-color:rgba(255,255,255,0.06)}
+
+.summary-card .summary-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media (max-width:540px){.summary-card .summary-grid{grid-template-columns:1fr}}
+.summary-item{padding:12px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.008), rgba(255,255,255,0.002));border:1px solid rgba(255,255,255,0.02)}
+.summary-item .label{font-size:13px;color:var(--muted)}
+.summary-item .value{font-size:18px;font-weight:700;margin-top:8px}
+
+.chart-wrap{padding:6px}
+.chart-card canvas{max-width:100%;height:auto !important;display:block}
+
+.tips-list{margin:0;padding-left:18px;color:var(--muted);font-size:13px}
+.tips-list li{margin-bottom:8px}
+
+.footer{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px;padding:8px 4px}
+
+:focus{outline: 3px solid rgba(6,182,212,0.12);outline-offset:2px}
+
+@media (max-width:980px){
+  .card{padding:14px}
+  .brand-text .title{font-size:15px}
+}
